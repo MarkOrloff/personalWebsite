@@ -1,10 +1,42 @@
 {
   "template": "FreeSurfer fsaverage5, left hemisphere",
-  "atlas": "Destrieux 2009 surface parcellation",
+  "atlas": "Destrieux 2009 surface atlas; Desikan-Killiany entorhinal parcel; FreeSurfer aseg Left-Hippocampus (17)",
   "vertices": 10242,
   "triangles": 20480,
   "nilearn_revision": "aee5750ead87eb4147f65c5d4239b4150e839ed1",
-  "transform": "Each surface centered on its bounds and uniformly scaled for display; vertex correspondence and face topology preserved.",
+  "transform": "Cortical surfaces individually centered and uniformly scaled. Hippocampus converted with aseg vox2ras_tkr and the pial display transform; shown only with uninflated cortex.",
+  "pial_center_ras": [
+    -33.78361892700195,
+    -17.872329711914062,
+    14.8997802734375
+  ],
+  "pial_scale": 104.18364715576172,
+  "same_template_check": "Nilearn pial coordinates and topology exactly match the FreeSurfer fsaverage5 reference pial.",
+  "regions": {
+    "mpfc": "Approximate medial prefrontal neighborhood: vmPFC mask + anterior cingulate (6) + medial anterior portion of superior frontal (16; surface RAS x > -18 mm and y > 15 mm).",
+    "vmpfc": "Approximate lower medial prefrontal neighborhood: Destrieux rectus (31), subcallosal (32), medial orbital/olfactory sulcus (64), suborbital sulcus (71), and lower anterior cingulate (6; surface RAS z < 10 mm). Includes medial OFC; not an exclusively orbital label.",
+    "dacc": "Destrieux anterior midcingulate (7), anatomical landmark rather than the study lesion mask.",
+    "insula": "Destrieux insular gyri and circular sulcus (17, 18, 48, 49, 50).",
+    "ec": "Dedicated Desikan-Killiany entorhinal parcel (index 6), 48 fsaverage5 vertices; not the whole parahippocampal parcel.",
+    "hc": "Matching fsaverage5 aseg label 17, Left-Hippocampus. Gaussian sigma 0.65 voxel, marching cubes at 0.5; display smoothing only."
+  },
+  "hippocampus": {
+    "voxels": 5354,
+    "vertices": 3646,
+    "triangles": 7288,
+    "ras_bounds": [
+      [
+        -37.49489212036133,
+        -43.46494507789612,
+        -31.496543884277344
+      ],
+      [
+        -11.600177526473999,
+        -6.8506317138671875,
+        4.496385097503662
+      ]
+    ]
+  },
   "sources": {
     "pial_left.gii.gz": {
       "url": "https://raw.githubusercontent.com/nilearn/nilearn/aee5750ead87eb4147f65c5d4239b4150e839ed1/nilearn/datasets/data/fsaverage5/pial_left.gii.gz",
@@ -21,7 +53,19 @@
     "left.aparc.a2009s.annot": {
       "url": "https://www.nitrc.org/frs/download.php/9343/lh.aparc.a2009s.annot",
       "sha256": "c2401d6137949f33788283a4926cb61cb3b0bfe5bda1b368c22aa921ea06d38d"
+    },
+    "lh.pial": {
+      "url": "https://www.freesurfer.net/pub/dist/freesurfer/tutorial_versions_centos6/freesurfer/subjects/fsaverage5/surf/lh.pial",
+      "sha256": "d3e772b74f39ed7a979d78dab5b98d1fe5916f1354b52d05c23b85a8080b72bd"
+    },
+    "lh.aparc.annot": {
+      "url": "https://www.freesurfer.net/pub/dist/freesurfer/tutorial_versions_centos6/freesurfer/subjects/fsaverage5/label/lh.aparc.annot",
+      "sha256": "74d1c2fd5e6b7ca193f06fee45a86f5638f347e38cea5ba27fce9fd69c0056be"
+    },
+    "aseg.mgz": {
+      "url": "https://www.freesurfer.net/pub/dist/freesurfer/tutorial_versions_centos6/freesurfer/subjects/fsaverage5/mri/aseg.mgz",
+      "sha256": "f69a16aad073471cef634db1002f6cae1ef7cd9548ab1b028ca7963861f136f3"
     }
   },
-  "output_sha256": "c0ea8dcf453520477ba50db5b2f44d791658b7fb267c8cd0607facf2f60a6b7e"
+  "output_sha256": "2e34e1650f60ff6d40d584c1159e1f54468b63abbb7249cdaad8b2a32b879f00"
 }

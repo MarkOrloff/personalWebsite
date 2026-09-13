@@ -4699,13 +4699,13 @@ choose a brain region
 ### explorer.hemisphere
 
 <!-- copy: explorer.hemisphere -->
-left hemisphere · anatomical surface
+the left half of the brain
 <!-- /copy -->
 
 ### explorer.canvas-label
 
 <!-- copy: explorer.canvas-label -->
-interactive anatomical brain surface. use the region buttons to highlight an area; drag or use arrow keys to rotate.
+interactive view of the left half of the brain. front points toward your forehead. choose a region, drag to rotate, or use the arrow keys.
 <!-- /copy -->
 
 ### explorer.loading
@@ -4720,12 +4720,6 @@ bringing the brain into view…
 the 3D view could not load. the region descriptions and study links are available below.
 <!-- /copy -->
 
-### explorer.inflate
-
-<!-- copy: explorer.inflate -->
-unfold the surface
-<!-- /copy -->
-
 ### explorer.camera
 
 <!-- copy: explorer.camera -->
@@ -4735,19 +4729,19 @@ brain viewing angle
 ### explorer.medial
 
 <!-- copy: explorer.medial -->
-inner surface
+look inside
 <!-- /copy -->
 
 ### explorer.lateral
 
 <!-- copy: explorer.lateral -->
-outer surface
+look outside
 <!-- /copy -->
 
 ### explorer.reset
 
 <!-- copy: explorer.reset -->
-reset view
+find this region
 <!-- /copy -->
 
 ### explorer.gesture
@@ -4759,7 +4753,7 @@ drag to rotate · arrow keys work too
 ### explorer.caption
 
 <!-- copy: explorer.caption -->
-color marks an anatomical neighborhood. the study links show the measured brain results. unfolding the surface helps reveal areas tucked into its folds.
+color helps you locate the region. follow a study link to see the measured brain results. the surface opens its folds where that helps you see.
 <!-- /copy -->
 
 ### explorer.related
@@ -4771,7 +4765,7 @@ follow the question
 ### explorer.credit
 
 <!-- copy: explorer.credit -->
-anatomy: FreeSurfer fsaverage5 via Nilearn.
+anatomy: FreeSurfer fsaverage5. cortical atlas labels and a matching hippocampus segmentation.
 <!-- /copy -->
 
 ### explorer.surface-source
@@ -4807,7 +4801,7 @@ the ventromedial prefrontal cortex is part of a network that represents how wort
 ### explorer.vmpfc.anatomy
 
 <!-- copy: explorer.vmpfc.anatomy -->
-the highlight uses nearby anatomical parcels on the lower, inner frontal surface to help you find your way. functional boundaries vary across studies.
+this is the lower part of medial prefrontal cortex. it extends along the inner wall and meets medial orbitofrontal cortex on the underside, above the eyes. the names overlap; the colored neighborhood is a guide, not a precise functional border.
 <!-- /copy -->
 
 ### explorer.dacc.name
@@ -4855,11 +4849,305 @@ the insula sits inside a deep fold on the side of the brain. it helps integrate 
 ### explorer.insula.anatomy
 
 <!-- copy: explorer.insula.anatomy -->
-unfolding reveals the insular gyri and the surrounding circular sulcus highlighted here. this is an anatomical guide to the region.
+the surface gently opens its folds to reveal the insula. spreading those folds apart helps you see the area tucked inside.
 <!-- /copy -->
 
 ### explorer.research-link
 
 <!-- copy: explorer.research-link -->
 explore my favorite brain regions →
+<!-- /copy -->
+
+
+### explorer.orient.head-label
+
+<!-- copy: explorer.orient.head-label -->
+head viewed from above, with the left half of the brain highlighted and the nose toward the top
+<!-- /copy -->
+
+### explorer.orient.head
+
+<!-- copy: explorer.orient.head -->
+your head, from above
+<!-- /copy -->
+
+
+### explorer.orient.medial
+
+<!-- copy: explorer.orient.medial -->
+looking at the inside: imagine opening the brain like a book. this is the inner face of its left half.
+<!-- /copy -->
+
+### explorer.orient.lateral
+
+<!-- copy: explorer.orient.lateral -->
+looking at the outside: this is the left side of the brain, beneath your left temple.
+<!-- /copy -->
+
+### explorer.orient.front
+
+<!-- copy: explorer.orient.front -->
+looking toward the front: the forehead is closest to you. the right half of the brain is hidden.
+<!-- /copy -->
+
+### explorer.orient.back
+
+<!-- copy: explorer.orient.back -->
+looking toward the back: the back of the head is closest to you. the right half of the brain is hidden.
+<!-- /copy -->
+
+### explorer.orient.front-label
+
+<!-- copy: explorer.orient.front-label -->
+front · forehead
+<!-- /copy -->
+
+### explorer.orient.back-label
+
+<!-- copy: explorer.orient.back-label -->
+back
+<!-- /copy -->
+
+### explorer.orient.top-label
+
+<!-- copy: explorer.orient.top-label -->
+top
+<!-- /copy -->
+
+
+
+
+
+### explorer.deep.show
+
+<!-- copy: explorer.deep.show -->
+see through the surface
+<!-- /copy -->
+
+### explorer.deep.hide
+
+<!-- copy: explorer.deep.hide -->
+show the surface
+<!-- /copy -->
+
+### explorer.deep.note
+
+<!-- copy: explorer.deep.note -->
+the surrounding surface is faded so you can see what sits beneath it.
+<!-- /copy -->
+
+### explorer.deep.solid
+
+<!-- copy: explorer.deep.solid -->
+this region sits beneath or within folds of the surface. make the surface see-through to find it.
+<!-- /copy -->
+
+### explorer.family
+
+<!-- copy: explorer.family -->
+within medial prefrontal cortex
+<!-- /copy -->
+
+### explorer.family.overview
+
+<!-- copy: explorer.family.overview -->
+the broader area
+<!-- /copy -->
+
+### explorer.family.value
+
+<!-- copy: explorer.family.value -->
+vmPFC · value
+<!-- /copy -->
+
+### explorer.ec-source
+
+<!-- copy: explorer.ec-source -->
+entorhinal atlas ↗
+<!-- /copy -->
+
+### explorer.hc-source
+
+<!-- copy: explorer.hc-source -->
+hippocampus source ↗
+<!-- /copy -->
+
+### explorer.mpfc.name
+
+<!-- copy: explorer.mpfc.name -->
+medial prefrontal cortex
+<!-- /copy -->
+
+### explorer.mpfc.short
+
+<!-- copy: explorer.mpfc.short -->
+medial prefrontal
+<!-- /copy -->
+
+### explorer.mpfc.question
+
+<!-- copy: explorer.mpfc.question -->
+how does what we know guide what we do?
+<!-- /copy -->
+
+### explorer.mpfc.text
+
+<!-- copy: explorer.mpfc.text -->
+behind the middle of your forehead, several neighboring areas help bring knowledge, goals, and preferences into our decisions. i think of medial prefrontal cortex as a neighborhood with different contributions to that work. one part i’m especially interested in is its lower portion: vmPFC, which helps represent how worthwhile an option feels.
+<!-- /copy -->
+
+### explorer.mpfc.anatomy
+
+<!-- copy: explorer.mpfc.anatomy -->
+“medial” means toward the middle; “prefrontal” means at the front. the highlight is a broad anatomical guide. choose “vmPFC · value” to find its lower portion.
+<!-- /copy -->
+
+### explorer.mpfc.location
+
+<!-- copy: explorer.mpfc.location -->
+behind the middle of your forehead, along the brain’s inner wall
+<!-- /copy -->
+
+### explorer.mpfc.legend
+
+<!-- copy: explorer.mpfc.legend -->
+purple · the broader medial prefrontal neighborhood
+<!-- /copy -->
+
+### explorer.vmpfc.short
+
+<!-- copy: explorer.vmpfc.short -->
+vmPFC
+<!-- /copy -->
+
+### explorer.vmpfc.location
+
+<!-- copy: explorer.vmpfc.location -->
+low on the inner frontal wall, continuing onto the surface above your eyes
+<!-- /copy -->
+
+### explorer.vmpfc.legend
+
+<!-- copy: explorer.vmpfc.legend -->
+coral · vmPFC; muted purple · the broader medial prefrontal neighborhood
+<!-- /copy -->
+
+### explorer.hc.name
+
+<!-- copy: explorer.hc.name -->
+hippocampus
+<!-- /copy -->
+
+### explorer.hc.short
+
+<!-- copy: explorer.hc.short -->
+hippocampus
+<!-- /copy -->
+
+### explorer.hc.question
+
+<!-- copy: explorer.hc.question -->
+how do separate experiences become connected?
+<!-- /copy -->
+
+### explorer.hc.text
+
+<!-- copy: explorer.hc.text -->
+you might learn that a is better than b, and that b is better than c. connecting those experiences lets you work out something new: how a compares with c. the hippocampus helps form and relate memories, including relationships between places. i’m interested in how that system also supports the maps we use to think and decide—and what it may be building while we rest.
+<!-- /copy -->
+
+### explorer.hc.anatomy
+
+<!-- copy: explorer.hc.anatomy -->
+this curved structure sits deep inside the temporal lobe, inward from your ear. the surface is faded so you can find it. its neighbor, entorhinal cortex, helps exchange information with this memory system.
+<!-- /copy -->
+
+### explorer.hc.location
+
+<!-- copy: explorer.hc.location -->
+deep inside the brain, inward from your left ear
+<!-- /copy -->
+
+### explorer.hc.legend
+
+<!-- copy: explorer.hc.legend -->
+gold · hippocampus; green · neighboring entorhinal cortex
+<!-- /copy -->
+
+### explorer.ec.name
+
+<!-- copy: explorer.ec.name -->
+entorhinal cortex
+<!-- /copy -->
+
+### explorer.ec.short
+
+<!-- copy: explorer.ec.short -->
+entorhinal
+<!-- /copy -->
+
+### explorer.ec.question
+
+<!-- copy: explorer.ec.question -->
+could the brain’s navigation system map our options?
+<!-- /copy -->
+
+### explorer.ec.text
+
+<!-- copy: explorer.ec.text -->
+entorhinal cortex works closely with the hippocampus. it contains grid cells whose activity helps organize physical space. our research asks whether the brain draws on a related kind of structure to organize options by what they offer—and whether that map changes with our preferences. that could help us compare a new option as soon as we learn where it fits.
+<!-- /copy -->
+
+### explorer.ec.anatomy
+
+<!-- copy: explorer.ec.anatomy -->
+this small patch sits on the inner, lower temporal surface, beside the hippocampus. green marks the entorhinal atlas parcel; the gold structure behind it is the hippocampus.
+<!-- /copy -->
+
+### explorer.ec.location
+
+<!-- copy: explorer.ec.location -->
+tucked into the inner temporal surface, beside the hippocampus
+<!-- /copy -->
+
+### explorer.ec.legend
+
+<!-- copy: explorer.ec.legend -->
+green · entorhinal cortex; gold · neighboring hippocampus
+<!-- /copy -->
+
+### explorer.dacc.short
+
+<!-- copy: explorer.dacc.short -->
+dACC
+<!-- /copy -->
+
+### explorer.dacc.location
+
+<!-- copy: explorer.dacc.location -->
+on the inner wall, above the curved bridge between the brain’s two halves
+<!-- /copy -->
+
+### explorer.dacc.legend
+
+<!-- copy: explorer.dacc.legend -->
+gold · the anterior midcingulate landmark for dACC
+<!-- /copy -->
+
+### explorer.insula.short
+
+<!-- copy: explorer.insula.short -->
+insula
+<!-- /copy -->
+
+### explorer.insula.location
+
+<!-- copy: explorer.insula.location -->
+tucked inside a deep fold beneath the side of the brain
+<!-- /copy -->
+
+### explorer.insula.legend
+
+<!-- copy: explorer.insula.legend -->
+blue · insula and its surrounding groove
 <!-- /copy -->
