@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {copy} from '../lib/site-copy.mjs';
+import {favoriteRegions} from '../data/brain-explorer';
+---
+<BaseLayout title={copy('explorer.title')} description={copy('explorer.description')}>
+ <header class="explorer-intro"><a class="text-link" href="/research">{copy('explorer.back')}</a><p class="eyebrow">{copy('explorer.status')}</p><h1>{copy('explorer.title')}</h1><p>{copy('explorer.description')}</p></header>
+ <brain-explorer class="preserve-case">
+  <div class="region-tabs" role="group" aria-label={copy('explorer.choose-region')}>
+   {favoriteRegions.map((r,i)=><button type="button" data-region={r.id} data-color={r.color} data-parcels={JSON.stringify(r.parcels)} data-yaw={r.yaw} data-inflation={r.inflation} aria-pressed={String(i===0)}><span class="region-dot" style={`background:${r.color}`}></span>{r.name}</button>)}
+  </div>
+  <div class="explorer-layout">
+   <figure>
+    <p class="eyebrow">{copy('explorer.hemisphere')}</p>
+    <div class="surface-frame"><canvas tabindex="0" role="img" aria-label={copy('explorer.canvas-label')}></canvas><p data-brain-loading role="status">{copy('explorer.loading')}</p><p data-brain-error hidden>{copy('explorer.error')}</p></div>
+    <div class="surface-controls"><label>{copy('explorer.inflate')} <input type="range" data-inflation min="0" max="1" step=".01" value=".35" /></label><div role="group" aria-label={copy('explorer.camera')}><button type="button" data-camera="medial">{copy('explorer.medial')}</button><button type="button" data-camera="lateral">{copy('explorer.lateral')}</button><button type="button" data-camera="reset">{copy('explorer.reset')}</button></div></div>
+    <figcaption>{copy('explorer.gesture')}<br />{copy('explorer.caption')}</figcaption>
+   </figure>
+   <div class="region-story" aria-live="polite">
+    {favoriteRegions.map((r,i)=><section data-region-panel={r.id} hidden={i!==0}><p class="eyebrow" style={`color:${r.color}`}>{r.name}</p><h2>{r.question}</h2><p>{r.text}</p><p class="anatomy-note">{r.anatomy}</p><p class="section-label">{copy('explorer.related')}</p>{r.studies.map(study=><a class="region-study" href={study.href}>{study.title}<span aria-hidden="true">→</span></a>)}</section>)}
+   </div>
+  </div>
+ </brain-explorer>
+ <p class="anatomy-source preserve-case">{copy('explorer.credit')} <a href="https://nilearn.github.io/stable/modules/generated/nilearn.datasets.fetch_surf_fsaverage.html">{copy('explorer.surface-source')}</a> · <a href="https://nilearn.github.io/stable/modules/generated/nilearn.datasets.fetch_atlas_surf_destrieux.html">{copy('explorer.atlas-source')}</a></p>
+</BaseLayout>
+<script>import '../scripts/brain-explorer';</script>
+<style>
+ .explorer-intro { margin:0 0 24px; }
+ .explorer-intro > .text-link { font-size:12px; }
+ .explorer-intro > .eyebrow { color:var(--color-accent-2); margin:20px 0 10px; }
+ .explorer-intro h1 { font-size:clamp(35px,5.5vw,62px); max-width:900px; margin-bottom:18px; }
+ .explorer-intro > p:last-child { max-width:760px; color:var(--color-muted); font-size:16px; line-height:1.7; margin-bottom:0; }
+ brain-explorer { display:block; }
+ .region-tabs { display:flex; flex-wrap:wrap; gap:20px; border-block:1px solid var(--color-line); margin-bottom:20px; }
+ .region-tabs button { display:flex; align-items:center; gap:10px; background:none; border:0; border-bottom:2px solid transparent; color:var(--color-muted); padding:17px 0; min-height:50px; font-size:14px; }
+ .region-tabs button[aria-pressed="true"] { color:var(--color-fg); border-bottom-color:var(--color-fg); }
+ .region-dot { width:7px; height:7px; border-radius:50%; }
+ .explorer-layout { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr); gap:35px; align-items:center; }
+ figure { margin:0; min-width:0; }
+ figure > .eyebrow { font-size:10px; margin:0; }
+ .surface-frame { position:relative; width:100%; aspect-ratio:1.4; }
+ canvas { width:100%; height:100%; display:block; cursor:grab; touch-action:pan-y; }
+ canvas:active { cursor:grabbing; }
+ [data-brain-loading],[data-brain-error] { position:absolute; top:40%; text-align:center; width:100%; color:var(--color-muted); font-size:13px; }
+ .surface-controls { border-top:1px solid var(--color-line); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; padding:18px 0; }
+ .surface-controls label { font-size:12px; display:flex; gap:12px; align-items:center; }
+ .surface-controls input { width:110px; accent-color:var(--color-accent); }
+ .surface-controls button { background:none; color:var(--color-fg); font-size:11px; padding:8px 9px; border:1px solid var(--color-line); border-radius:5px; min-height:40px; }
+ .surface-controls [role="group"] { display:flex; gap:7px; }
+ figcaption,.anatomy-source { font-size:11px; line-height:1.7; color:var(--color-muted); }
+ .region-story h2 { font:400 clamp(29px,3.4vw,40px)/1.15 var(--font-editorial); margin:18px 0 24px; }
+ .region-story p { font-size:15px; line-height:1.8; }
+ .region-story .eyebrow,.region-story .section-label { font-size:11px; }
+ .region-story .anatomy-note { font-size:12px; color:var(--color-muted); border-left:1px solid var(--color-line); padding-left:14px; }
+ .region-story .section-label { margin-top:32px; }
+ .region-study { display:flex; align-items:center; justify-content:space-between; gap:20px; border-top:1px solid var(--color-line); padding:16px 0; color:var(--color-accent); font-size:14px; line-height:1.5; }
+ .anatomy-source { border-top:1px solid var(--color-line); padding-top:22px; margin-top:40px; }
+ @media(max-width:800px) { .explorer-layout { grid-template-columns:1fr; gap:30px; } .surface-frame { aspect-ratio:1.25; } .region-tabs { gap:18px; } .region-tabs button { font-size:12px; } }
+</style>

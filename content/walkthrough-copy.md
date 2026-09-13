@@ -4663,3 +4663,203 @@ dacc lesion participant {{number}}
 <!-- copy: replay.count.one -->
 1 simulated replay
 <!-- /copy -->
+
+## Brain explorer · separate prototype
+
+### explorer.title
+
+<!-- copy: explorer.title -->
+my favorite brain regions
+<!-- /copy -->
+
+### explorer.description
+
+<!-- copy: explorer.description -->
+another way into the research: start with a part of the brain, then follow the questions it helps us ask.
+<!-- /copy -->
+
+### explorer.back
+
+<!-- copy: explorer.back -->
+← research
+<!-- /copy -->
+
+### explorer.status
+
+<!-- copy: explorer.status -->
+an idea in progress
+<!-- /copy -->
+
+### explorer.choose-region
+
+<!-- copy: explorer.choose-region -->
+choose a brain region
+<!-- /copy -->
+
+### explorer.hemisphere
+
+<!-- copy: explorer.hemisphere -->
+left hemisphere · anatomical surface
+<!-- /copy -->
+
+### explorer.canvas-label
+
+<!-- copy: explorer.canvas-label -->
+interactive anatomical brain surface. use the region buttons to highlight an area; drag or use arrow keys to rotate.
+<!-- /copy -->
+
+### explorer.loading
+
+<!-- copy: explorer.loading -->
+bringing the brain into view…
+<!-- /copy -->
+
+### explorer.error
+
+<!-- copy: explorer.error -->
+the 3D view could not load. the region descriptions and study links are available below.
+<!-- /copy -->
+
+### explorer.inflate
+
+<!-- copy: explorer.inflate -->
+unfold the surface
+<!-- /copy -->
+
+### explorer.camera
+
+<!-- copy: explorer.camera -->
+brain viewing angle
+<!-- /copy -->
+
+### explorer.medial
+
+<!-- copy: explorer.medial -->
+inner surface
+<!-- /copy -->
+
+### explorer.lateral
+
+<!-- copy: explorer.lateral -->
+outer surface
+<!-- /copy -->
+
+### explorer.reset
+
+<!-- copy: explorer.reset -->
+reset view
+<!-- /copy -->
+
+### explorer.gesture
+
+<!-- copy: explorer.gesture -->
+drag to rotate · arrow keys work too
+<!-- /copy -->
+
+### explorer.caption
+
+<!-- copy: explorer.caption -->
+color marks an anatomical neighborhood. the study links show the measured brain results. unfolding the surface helps reveal areas tucked into its folds.
+<!-- /copy -->
+
+### explorer.related
+
+<!-- copy: explorer.related -->
+follow the question
+<!-- /copy -->
+
+### explorer.credit
+
+<!-- copy: explorer.credit -->
+anatomy: FreeSurfer fsaverage5 via Nilearn.
+<!-- /copy -->
+
+### explorer.surface-source
+
+<!-- copy: explorer.surface-source -->
+surface source ↗
+<!-- /copy -->
+
+### explorer.atlas-source
+
+<!-- copy: explorer.atlas-source -->
+Destrieux atlas ↗
+<!-- /copy -->
+
+### explorer.vmpfc.name
+
+<!-- copy: explorer.vmpfc.name -->
+vmPFC
+<!-- /copy -->
+
+### explorer.vmpfc.question
+
+<!-- copy: explorer.vmpfc.question -->
+what is this worth to me?
+<!-- /copy -->
+
+### explorer.vmpfc.text
+
+<!-- copy: explorer.vmpfc.text -->
+the ventromedial prefrontal cortex is part of a network that represents how worthwhile options feel. i’m interested in how it brings together different kinds of information: our own preferences, what we know about an option, and what other people choose.
+<!-- /copy -->
+
+### explorer.vmpfc.anatomy
+
+<!-- copy: explorer.vmpfc.anatomy -->
+the highlight uses nearby anatomical parcels on the lower, inner frontal surface to help you find your way. functional boundaries vary across studies.
+<!-- /copy -->
+
+### explorer.dacc.name
+
+<!-- copy: explorer.dacc.name -->
+dACC
+<!-- /copy -->
+
+### explorer.dacc.question
+
+<!-- copy: explorer.dacc.question -->
+what happens when a decision is difficult?
+<!-- /copy -->
+
+### explorer.dacc.text
+
+<!-- copy: explorer.dacc.text -->
+dorsal anterior cingulate cortex contributes to evaluating actions and adjusting behavior when decisions are demanding. in our lesion study, people with damage in this region relied more on following others’ choices. it offers a way to ask how we choose when our own evaluation is disrupted.
+<!-- /copy -->
+
+### explorer.dacc.anatomy
+
+<!-- copy: explorer.dacc.anatomy -->
+an anterior midcingulate parcel provides a landmark on the inner frontal surface. the linked study shows the actual lesion locations.
+<!-- /copy -->
+
+### explorer.insula.name
+
+<!-- copy: explorer.insula.name -->
+insula
+<!-- /copy -->
+
+### explorer.insula.question
+
+<!-- copy: explorer.insula.question -->
+how do uncertainty and feelings enter a choice?
+<!-- /copy -->
+
+### explorer.insula.text
+
+<!-- copy: explorer.insula.text -->
+the insula sits inside a deep fold on the side of the brain. it helps integrate information about bodily feelings, uncertainty, and risk. our work asks how decisions change when this part of the system is disrupted, including how we use other people’s choices.
+<!-- /copy -->
+
+### explorer.insula.anatomy
+
+<!-- copy: explorer.insula.anatomy -->
+unfolding reveals the insular gyri and the surrounding circular sulcus highlighted here. this is an anatomical guide to the region.
+<!-- /copy -->
+
+### explorer.research-link
+
+<!-- copy: explorer.research-link -->
+explore my favorite brain regions →
+<!-- /copy -->

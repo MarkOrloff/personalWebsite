@@ -1,0 +1,27 @@
+{
+  "template": "FreeSurfer fsaverage5, left hemisphere",
+  "atlas": "Destrieux 2009 surface parcellation",
+  "vertices": 10242,
+  "triangles": 20480,
+  "nilearn_revision": "aee5750ead87eb4147f65c5d4239b4150e839ed1",
+  "transform": "Each surface centered on its bounds and uniformly scaled for display; vertex correspondence and face topology preserved.",
+  "sources": {
+    "pial_left.gii.gz": {
+      "url": "https://raw.githubusercontent.com/nilearn/nilearn/aee5750ead87eb4147f65c5d4239b4150e839ed1/nilearn/datasets/data/fsaverage5/pial_left.gii.gz",
+      "sha256": "1e76fe43ac194c15fd272643f7ae7995621e2a496b3102b2d6175f0f8e6d7fc8"
+    },
+    "infl_left.gii.gz": {
+      "url": "https://raw.githubusercontent.com/nilearn/nilearn/aee5750ead87eb4147f65c5d4239b4150e839ed1/nilearn/datasets/data/fsaverage5/infl_left.gii.gz",
+      "sha256": "1a571c9d598a476a202c7295c235a709de63360047b92c0e7b75ed18b0f37e74"
+    },
+    "sulc_left.gii.gz": {
+      "url": "https://raw.githubusercontent.com/nilearn/nilearn/aee5750ead87eb4147f65c5d4239b4150e839ed1/nilearn/datasets/data/fsaverage5/sulc_left.gii.gz",
+      "sha256": "bd0f87e0cba153e9d5c5281edc7267f631b1967e5883d4027924766c8430eb62"
+    },
+    "left.aparc.a2009s.annot": {
+      "url": "https://www.nitrc.org/frs/download.php/9343/lh.aparc.a2009s.annot",
+      "sha256": "c2401d6137949f33788283a4926cb61cb3b0bfe5bda1b368c22aa921ea06d38d"
+    }
+  },
+  "output_sha256": "c0ea8dcf453520477ba50db5b2f44d791658b7fb267c8cd0607facf2f60a6b7e"
+}
