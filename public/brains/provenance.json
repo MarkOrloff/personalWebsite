@@ -13,10 +13,9 @@
   "pial_scale": 104.18364715576172,
   "same_template_check": "Nilearn pial coordinates and topology exactly match the FreeSurfer fsaverage5 reference pial.",
   "regions": {
-    "mpfc": "Approximate medial prefrontal neighborhood: vmPFC mask + anterior cingulate (6) + medial anterior portion of superior frontal (16; surface RAS x > -18 mm and y > 15 mm).",
     "vmpfc": "Approximate lower medial prefrontal neighborhood: Destrieux rectus (31), subcallosal (32), medial orbital/olfactory sulcus (64), suborbital sulcus (71), and lower anterior cingulate (6; surface RAS z < 10 mm). Includes medial OFC; not an exclusively orbital label.",
-    "dacc": "Destrieux anterior midcingulate (7), anatomical landmark rather than the study lesion mask.",
-    "insula": "Destrieux insular gyri and circular sulcus (17, 18, 48, 49, 50).",
+    "acc": "Broad anterior cingulate entry: Destrieux anterior cingulate (6, G_and_S_cingul-Ant) plus anterior midcingulate (7, G_and_S_cingul-Mid-Ant). Includes perigenual territory; not labeled exclusively dACC or presented as the study lesion mask.",
+    "insula": "Anterior insula guide: Destrieux short insular gyri (18, G_insular_short) and anterior circular sulcus (48, S_circular_insula_ant). Excludes long insular gyri and the full superior/inferior circular sulci.",
     "ec": "Dedicated Desikan-Killiany entorhinal parcel (index 6), 48 fsaverage5 vertices; not the whole parahippocampal parcel.",
     "hc": "Matching fsaverage5 aseg label 17, Left-Hippocampus. Gaussian sigma 0.65 voxel, marching cubes at 0.5; display smoothing only."
   },
@@ -67,5 +66,5 @@
       "sha256": "f69a16aad073471cef634db1002f6cae1ef7cd9548ab1b028ca7963861f136f3"
     }
   },
-  "output_sha256": "2e34e1650f60ff6d40d584c1159e1f54468b63abbb7249cdaad8b2a32b879f00"
+  "output_sha256": "4e1feee554883e1d2dc89d3dc42ef071ae30f2b363313949a98123ba7224339c"
 }

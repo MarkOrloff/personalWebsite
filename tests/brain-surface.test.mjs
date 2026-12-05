@@ -33,18 +33,32 @@ test('the brain asset preserves a closed surface and matching anatomical labels'
  assert.equal(surface.names[18],'G_insular_short');
 });
 
-import {corticalWeights,rotateBrainPoint} from '../src/lib/brain-geometry.mjs';
+import {corticalWeights,corticalRegions,regionCenter,rotateBrainPoint} from '../src/lib/brain-geometry.mjs';
 const anatomy=JSON.parse(readFileSync(new URL('../public/brains/fsaverage5-left.json',import.meta.url)));
-test('vmPFC sits within the broader mPFC guide and includes the lower medial wall',()=>{
- const mpfc=new Set(anatomy.masks.mpfc),vm=anatomy.masks.vmpfc;
- assert.ok(vm.length>0&&mpfc.size>vm.length);
- assert.ok(vm.every(i=>mpfc.has(i)));
+test('selection colors only the chosen cortical region while preserving gray anatomical context',()=>{
+ const vm=anatomy.masks.vmpfc;
  assert.ok(vm.some(i=>anatomy.labels[i]===32),'subcallosal medial wall is included');
  assert.ok(vm.some(i=>anatomy.labels[i]===6),'lower anterior cingulate is included');
- const weights=corticalWeights(anatomy,'vmpfc');
- assert.ok(vm.every(i=>weights[i]===1));
- assert.ok([...mpfc].filter(i=>!vm.includes(i)).every(i=>weights[i]>.2&&weights[i]<.4));
+ for(const [region,indices] of Object.entries(anatomy.masks)){
+  const selected=new Set(indices),weights=corticalWeights(anatomy,region);
+  assert.ok(weights.every((weight,index)=>weight===(selected.has(index)?1:0)),`${region} cannot color an unselected region`);
+ }
+ const context=corticalRegions(anatomy);
+ assert.ok(Object.values(anatomy.masks).flat().every(i=>context[i]===1),'all named cortical regions remain in the context mesh');
  assert.equal(corticalWeights(anatomy,'hc').reduce((a,b)=>a+b,0),0,'HC is a separate volume-derived mesh, not a cortical patch');
+});
+test('anterior cingulate reaches its anterior neighbor and anterior insula excludes posterior parcels',()=>{
+ const acc=new Set(anatomy.masks.acc),insula=new Set(anatomy.masks.insula);
+ assert.equal(anatomy.masks.mpfc,undefined);
+ anatomy.labels.forEach((label,index)=>{
+  assert.equal(acc.has(index),[6,7].includes(label));
+  assert.equal(insula.has(index),[18,48].includes(label));
+ });
+ for(const region of [...Object.keys(anatomy.masks),'hc']){
+  const center=regionCenter(anatomy,region);
+  assert.equal(center.length,3);assert.ok(center.every(Number.isFinite));
+ }
+ assert.ok(regionCenter(anatomy,'hc')[2]<regionCenter(anatomy,'acc')[2],'zoom centers distinguish temporal and frontal anatomy');
 });
 test('entorhinal has a dedicated cortical label and hippocampus has valid closed geometry',()=>{
  assert.equal(anatomy.masks.ec.length,48);

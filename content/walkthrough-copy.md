@@ -4705,7 +4705,7 @@ the left half of the brain
 ### explorer.canvas-label
 
 <!-- copy: explorer.canvas-label -->
-interactive view of the left half of the brain. front points toward your forehead. choose a region, drag to rotate, or use the arrow keys.
+interactive view of the left half of the brain. front points toward your forehead. choose a region, drag to rotate, use the arrow keys, or zoom with the plus and minus keys.
 <!-- /copy -->
 
 ### explorer.loading
@@ -4747,37 +4747,19 @@ find this region
 ### explorer.gesture
 
 <!-- copy: explorer.gesture -->
-drag to rotate · arrow keys work too
+drag to rotate · arrow keys turn · + / − zoom · 0 resets
 <!-- /copy -->
 
 ### explorer.caption
 
 <!-- copy: explorer.caption -->
-color helps you locate the region. follow a study link to see the measured brain results. the surface opens its folds where that helps you see.
+the selected region is in color; other regions are gray. follow a study link to see the measured brain results.
 <!-- /copy -->
 
 ### explorer.related
 
 <!-- copy: explorer.related -->
 follow the question
-<!-- /copy -->
-
-### explorer.credit
-
-<!-- copy: explorer.credit -->
-anatomy: FreeSurfer fsaverage5. cortical atlas labels and a matching hippocampus segmentation.
-<!-- /copy -->
-
-### explorer.surface-source
-
-<!-- copy: explorer.surface-source -->
-surface source ↗
-<!-- /copy -->
-
-### explorer.atlas-source
-
-<!-- copy: explorer.atlas-source -->
-Destrieux atlas ↗
 <!-- /copy -->
 
 ### explorer.vmpfc.name
@@ -4804,34 +4786,34 @@ the ventromedial prefrontal cortex is part of a network that represents how wort
 this is the lower part of medial prefrontal cortex. it extends along the inner wall and meets medial orbitofrontal cortex on the underside, above the eyes. the names overlap; the colored neighborhood is a guide, not a precise functional border.
 <!-- /copy -->
 
-### explorer.dacc.name
+### explorer.acc.name
 
-<!-- copy: explorer.dacc.name -->
-dACC
+<!-- copy: explorer.acc.name -->
+anterior cingulate cortex
 <!-- /copy -->
 
-### explorer.dacc.question
+### explorer.acc.question
 
-<!-- copy: explorer.dacc.question -->
+<!-- copy: explorer.acc.question -->
 what happens when a decision is difficult?
 <!-- /copy -->
 
-### explorer.dacc.text
+### explorer.acc.text
 
-<!-- copy: explorer.dacc.text -->
-dorsal anterior cingulate cortex contributes to evaluating actions and adjusting behavior when decisions are demanding. in our lesion study, people with damage in this region relied more on following others’ choices. it offers a way to ask how we choose when our own evaluation is disrupted.
+<!-- copy: explorer.acc.text -->
+anterior cingulate cortex contributes to evaluating actions and adjusting behavior when decisions are demanding. our lesion study focused on its dorsal portion: people with damage there relied more on following others’ choices. it offers a way to ask how we choose when our own evaluation is disrupted.
 <!-- /copy -->
 
-### explorer.dacc.anatomy
+### explorer.acc.anatomy
 
-<!-- copy: explorer.dacc.anatomy -->
-an anterior midcingulate parcel provides a landmark on the inner frontal surface. the linked study shows the actual lesion locations.
+<!-- copy: explorer.acc.anatomy -->
+this broader view includes the anterior cingulate region curving around the front of the brain’s central bridge, together with the anterior midcingulate region above it. the linked study shows the more specific lesion locations.
 <!-- /copy -->
 
 ### explorer.insula.name
 
 <!-- copy: explorer.insula.name -->
-insula
+anterior insula
 <!-- /copy -->
 
 ### explorer.insula.question
@@ -4843,13 +4825,13 @@ how do uncertainty and feelings enter a choice?
 ### explorer.insula.text
 
 <!-- copy: explorer.insula.text -->
-the insula sits inside a deep fold on the side of the brain. it helps integrate information about bodily feelings, uncertainty, and risk. our work asks how decisions change when this part of the system is disrupted, including how we use other people’s choices.
+the anterior insula sits inside a deep fold on the side of the brain. it helps integrate information about bodily feelings, uncertainty, and risk. our work asks how decisions change when the insula is disrupted, including how we use other people’s choices.
 <!-- /copy -->
 
 ### explorer.insula.anatomy
 
 <!-- copy: explorer.insula.anatomy -->
-the surface gently opens its folds to reveal the insula. spreading those folds apart helps you see the area tucked inside.
+the surrounding cortex is faded to reveal the front of the insula, while the brain keeps its folded shape. the blue area covers the short insular gyri and the groove immediately in front of them.
 <!-- /copy -->
 
 ### explorer.research-link
@@ -4933,85 +4915,13 @@ show the surface
 ### explorer.deep.note
 
 <!-- copy: explorer.deep.note -->
-the surrounding surface is faded so you can see what sits beneath it.
+the surrounding cortex is faded to reveal the regions beneath it. the brain keeps the same folded shape.
 <!-- /copy -->
 
 ### explorer.deep.solid
 
 <!-- copy: explorer.deep.solid -->
 this region sits beneath or within folds of the surface. make the surface see-through to find it.
-<!-- /copy -->
-
-### explorer.family
-
-<!-- copy: explorer.family -->
-within medial prefrontal cortex
-<!-- /copy -->
-
-### explorer.family.overview
-
-<!-- copy: explorer.family.overview -->
-the broader area
-<!-- /copy -->
-
-### explorer.family.value
-
-<!-- copy: explorer.family.value -->
-vmPFC · value
-<!-- /copy -->
-
-### explorer.ec-source
-
-<!-- copy: explorer.ec-source -->
-entorhinal atlas ↗
-<!-- /copy -->
-
-### explorer.hc-source
-
-<!-- copy: explorer.hc-source -->
-hippocampus source ↗
-<!-- /copy -->
-
-### explorer.mpfc.name
-
-<!-- copy: explorer.mpfc.name -->
-medial prefrontal cortex
-<!-- /copy -->
-
-### explorer.mpfc.short
-
-<!-- copy: explorer.mpfc.short -->
-medial prefrontal
-<!-- /copy -->
-
-### explorer.mpfc.question
-
-<!-- copy: explorer.mpfc.question -->
-how does what we know guide what we do?
-<!-- /copy -->
-
-### explorer.mpfc.text
-
-<!-- copy: explorer.mpfc.text -->
-behind the middle of your forehead, several neighboring areas help bring knowledge, goals, and preferences into our decisions. i think of medial prefrontal cortex as a neighborhood with different contributions to that work. one part i’m especially interested in is its lower portion: vmPFC, which helps represent how worthwhile an option feels.
-<!-- /copy -->
-
-### explorer.mpfc.anatomy
-
-<!-- copy: explorer.mpfc.anatomy -->
-“medial” means toward the middle; “prefrontal” means at the front. the highlight is a broad anatomical guide. choose “vmPFC · value” to find its lower portion.
-<!-- /copy -->
-
-### explorer.mpfc.location
-
-<!-- copy: explorer.mpfc.location -->
-behind the middle of your forehead, along the brain’s inner wall
-<!-- /copy -->
-
-### explorer.mpfc.legend
-
-<!-- copy: explorer.mpfc.legend -->
-purple · the broader medial prefrontal neighborhood
 <!-- /copy -->
 
 ### explorer.vmpfc.short
@@ -5029,7 +4939,7 @@ low on the inner frontal wall, continuing onto the surface above your eyes
 ### explorer.vmpfc.legend
 
 <!-- copy: explorer.vmpfc.legend -->
-coral · vmPFC; muted purple · the broader medial prefrontal neighborhood
+coral · vmPFC; other regions · gray
 <!-- /copy -->
 
 ### explorer.hc.name
@@ -5071,7 +4981,7 @@ deep inside the brain, inward from your left ear
 ### explorer.hc.legend
 
 <!-- copy: explorer.hc.legend -->
-gold · hippocampus; green · neighboring entorhinal cortex
+gold · hippocampus; neighboring regions · gray
 <!-- /copy -->
 
 ### explorer.ec.name
@@ -5101,7 +5011,7 @@ entorhinal cortex works closely with the hippocampus. it contains grid cells who
 ### explorer.ec.anatomy
 
 <!-- copy: explorer.ec.anatomy -->
-this small patch sits on the inner, lower temporal surface, beside the hippocampus. green marks the entorhinal atlas parcel; the gold structure behind it is the hippocampus.
+this small patch sits on the inner, lower temporal surface. green marks entorhinal cortex; the neighboring curved structure in gray is the hippocampus.
 <!-- /copy -->
 
 ### explorer.ec.location
@@ -5113,41 +5023,65 @@ tucked into the inner temporal surface, beside the hippocampus
 ### explorer.ec.legend
 
 <!-- copy: explorer.ec.legend -->
-green · entorhinal cortex; gold · neighboring hippocampus
+green · entorhinal cortex; neighboring regions · gray
 <!-- /copy -->
 
-### explorer.dacc.short
+### explorer.acc.short
 
-<!-- copy: explorer.dacc.short -->
-dACC
+<!-- copy: explorer.acc.short -->
+anterior cingulate
 <!-- /copy -->
 
-### explorer.dacc.location
+### explorer.acc.location
 
-<!-- copy: explorer.dacc.location -->
-on the inner wall, above the curved bridge between the brain’s two halves
+<!-- copy: explorer.acc.location -->
+on the inner wall, curving above and around the front of the bridge between the brain’s two halves
 <!-- /copy -->
 
-### explorer.dacc.legend
+### explorer.acc.legend
 
-<!-- copy: explorer.dacc.legend -->
-gold · the anterior midcingulate landmark for dACC
+<!-- copy: explorer.acc.legend -->
+gold · anterior cingulate and anterior midcingulate; other regions · gray
 <!-- /copy -->
 
 ### explorer.insula.short
 
 <!-- copy: explorer.insula.short -->
-insula
+anterior insula
 <!-- /copy -->
 
 ### explorer.insula.location
 
 <!-- copy: explorer.insula.location -->
-tucked inside a deep fold beneath the side of the brain
+at the front of a deep fold beneath the side of the brain
 <!-- /copy -->
 
 ### explorer.insula.legend
 
 <!-- copy: explorer.insula.legend -->
-blue · insula and its surrounding groove
+blue · anterior insula; other regions · gray
+<!-- /copy -->
+
+### explorer.zoom.label
+
+<!-- copy: explorer.zoom.label -->
+brain magnification
+<!-- /copy -->
+
+### explorer.zoom.in
+
+<!-- copy: explorer.zoom.in -->
+zoom in
+<!-- /copy -->
+
+### explorer.zoom.out
+
+<!-- copy: explorer.zoom.out -->
+zoom out
+<!-- /copy -->
+
+### explorer.zoom.level
+
+<!-- copy: explorer.zoom.level -->
+{{percent}}%
 <!-- /copy -->

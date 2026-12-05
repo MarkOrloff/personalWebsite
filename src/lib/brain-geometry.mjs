@@ -6,9 +6,24 @@ export function rotateBrainPoint([x,y,z],yaw,pitch) {
 }
 export function corticalWeights(surface,region) {
  const weights=new Float32Array(surface.pial.length/3);
- if(region==='vmpfc')for(const index of surface.masks.mpfc)weights[index]=.28;
  for(const index of surface.masks[region]||[])weights[index]=1;
  return weights;
+}
+/** Context patches remain gray when transparency exposes the selected region. */
+export function corticalRegions(surface) {
+ const regions=new Float32Array(surface.pial.length/3);
+ for(const indices of Object.values(surface.masks))for(const index of indices)regions[index]=1;
+ return regions;
+}
+export function regionCenter(surface,region) {
+ const vertices=region==='hc'?surface.hippocampus.vertices:surface.pial;
+ const indices=region==='hc'?Array.from({length:vertices.length/3},(_,i)=>i):surface.masks[region]||[];
+ if(!indices.length)return [0,0,0];
+ return [0,1,2].map(axis=>{
+  let low=Infinity,high=-Infinity;
+  for(const index of indices){const value=vertices[index*3+axis];low=Math.min(low,value);high=Math.max(high,value);}
+  return (low+high)/2;
+ });
 }
 export function surfaceNormals(vertices,faces) {
  const result=new Float32Array(vertices.length);

@@ -1,35 +1,34 @@
 # Brain explorer prototype
 
-This experiment lives on `experiment/brain-explorer`, originally branched from website release `07449a6`. It remains separate from the live website and the replay update on main.
+The separate local experiment is on `experiment/brain-explorer`, originally branched from `07449a6`. It has not been published. The main website draft is in `/Users/markorloff/repos/personalWebsite`, branch `work/website-redesign`, including uncommitted working files. Do not switch that checkout or discard its changes to inspect the branch.
 
-Run `npm run dev -- --host 127.0.0.1 --port 4328` and open [the local explorer](http://127.0.0.1:4328/brain-explorer). The research page links to it only on this branch.
+Run `npm run dev -- --host 127.0.0.1 --port 4328` and open http://127.0.0.1:4328/brain-explorer. This worktree also serves a full site, but the latest publication text and replay changes are in the main draft at http://127.0.0.1:4321/.
 
 ## Reader experience
 
-- A real left cortical surface. Region selection sets a useful camera angle and opens folds where needed; there is no smoothness slider.
-- A top-down head locator explains which half is shown. Front, back, and top labels rotate with the surface. The orientation sentence explains inside, outside, front, and back views in plain language.
-- Medial prefrontal cortex is the broader entry, with a nested **vmPFC · value** view. The rest of the medial prefrontal neighborhood stays faintly purple when vmPFC is coral.
-- Hippocampus and entorhinal cortex appear together in a see-through view. Readers can show the overlying surface to understand why these structures are harder to see from outside. Both retain their actual relative positions.
-- dACC and insula remain available. Every region includes a location in ordinary language, a short research story, and relevant publication links.
-- All labels, descriptions, and accessible text are in `content/walkthrough-copy.md` under `explorer.*`.
-- Plain WebGL with no added client dependency. Geometry loads only on this page. Animation stops when the view settles; region descriptions still work without WebGL.
+- The same folded left cortical surface in every view; region changes never inflate or morph it.
+- vmPFC, hippocampus, entorhinal cortex, anterior cingulate cortex, and anterior insula. The broader mPFC entry and nested tabs were removed.
+- Only the selected region has color. Other named cortical regions and hippocampus stay gray, including when transparency reveals them together.
+- A see-through toggle is available for every region. It starts on for HC, EC, and anterior insula, revealing buried anatomy without changing the brain's shape.
+- Zoom buttons run from 100% to 300% and bring the selected region toward the center. Keyboard +/− zoom; 0 or “find this region” resets. Ctrl+wheel supports trackpad pinch events without taking over ordinary page scrolling.
+- Drag or arrow keys rotate. The head locator, orientation sentence, and rotating front/back/top labels provide context. Offscreen landmarks are hidden when zoomed in.
+- Source links were removed from the visitor-facing footer at the user's request. Attribution, licenses, and reproducible definitions remain here and in the asset provenance.
+- All visible text and accessible labels are in `content/walkthrough-copy.md`, under `explorer.*`.
 
 ## Anatomy and definitions
 
-The cortical surface is FreeSurfer **fsaverage5**, distributed with [Nilearn](https://nilearn.github.io/stable/modules/generated/nilearn.datasets.fetch_surf_fsaverage.html). The original Destrieux labels are supplemented by the matching FreeSurfer Desikan–Killiany entorhinal parcel and `aseg.mgz` left-hippocampus label (17). Public template files come from the [FreeSurfer fsaverage5 distribution](https://www.freesurfer.net/pub/dist/freesurfer/tutorial_versions_centos6/freesurfer/subjects/fsaverage5/).
+Cortex: FreeSurfer **fsaverage5**, left hemisphere, distributed with [Nilearn](https://nilearn.github.io/stable/modules/generated/nilearn.datasets.fetch_surf_fsaverage.html): 10,242 vertices and 20,480 triangles. The existing inflated coordinates are retained in the source asset but are no longer used by the renderer.
 
-The old vmPFC highlight consisted only of orbital parcels. The revised guide includes the subcallosal/lower anterior cingulate wall as well as medial orbital territory. Its parent mPFC mask additionally includes anterior cingulate and the medial anterior part of superior frontal cortex. These are **approximate anatomical neighborhoods, not functional ROI masks**. Coordinate cutoffs, atlas indices, and counts are explicit in `scripts/export-brain-surface.py` and `public/brains/provenance.json`. vmPFC and medial OFC overlap in common nomenclature; they should not be presented as perfectly disjoint boxes. See [Human orbital and anterior medial prefrontal cortex: Intrinsic connectivity parcellation and functional organization](https://pmc.ncbi.nlm.nih.gov/articles/PMC5581738/) for the anatomical complexity.
+- **vmPFC:** the existing illustrative composite of Destrieux rectus (31), subcallosal (32), medial orbital/olfactory sulcus (64), suborbital sulcus (71), and anterior cingulate (6) below surface-RAS z=10 mm. Includes medial orbital cortex; not a published functional ROI or a verbatim vmPFC atlas mask.
+- **Anterior cingulate:** union of Destrieux anterior cingulate (6, `G_and_S_cingul-Ant`) and anterior midcingulate (7, `G_and_S_cingul-Mid-Ant`), 285 vertices. The user requested trying the neighboring anterior parcel under the broader ACC name. The page no longer labels this combined mask exclusively dACC. The linked lesion study remains described accurately as studying its dorsal portion.
+- **Anterior insula:** short insular gyri (18, `G_insular_short`) plus anterior circular sulcus (48, `S_circular_insula_ant`), 107 vertices. Excludes long insular gyri and the entire superior/inferior circular sulci that span both anterior and posterior territory. This is an anatomical guide, not a functional anterior-insula subdivision or the study lesion map.
+- **EC:** unchanged dedicated Desikan–Killiany entorhinal label, 48 vertices. [FreeSurfer documents a separate ex-vivo label](https://surfer.nmr.mgh.harvard.edu/fswiki/Entorhinal); options and the detailed-template comparison are recorded in [brain-atlas-review.md](brain-atlas-review.md).
+- **HC:** the matching fsaverage5 `aseg.mgz` label 17 (5,354 voxels). Gaussian sigma 0.65 voxel and marching cubes at 0.5 produce a closed surface with 3,646 vertices / 7,288 triangles. This is display smoothing, not a subfield segmentation.
 
-Entorhinal cortex uses its dedicated Desikan–Killiany label (48 vertices), rather than relabeling the whole parahippocampal parcel. [FreeSurfer distinguishes this atlas label from its ex-vivo cytoarchitectonic label](https://surfer.nmr.mgh.harvard.edu/fswiki/Entorhinal).
+HC is transformed with `vox2ras_tkr`, then receives exactly the cortical pial centering/scale. It is never independently centered. Source pial coordinates and topology exactly match the Nilearn pial asset. The current mesh counts describe display geometry, not anatomical certainty.
 
-The hippocampus surface is extracted from the matching template's 5,354 label-17 voxels with Gaussian smoothing (sigma 0.65 voxel) and marching cubes at 0.5. The shape is for anatomical orientation, not measured activation. The volume is converted with `vox2ras_tkr`, then receives **the cortical pial surface's centering and scale**. It is never separately centered or paired with an inflated cortex. The downloaded reference pial coordinates and triangle topology exactly match the Nilearn pial asset. Outward winding is verified by signed enclosed volume.
+The public source is the [FreeSurfer fsaverage5 distribution](https://www.freesurfer.net/pub/dist/freesurfer/tutorial_versions_centos6/freesurfer/subjects/fsaverage5/). `public/brains/provenance.json` records source URLs, hashes, masks and transforms. Rebuild with `scripts/export-brain-surface.py /path/to/source/files` using NumPy, NiBabel, SciPy and scikit-image. Keep the supplied license file alongside the source files.
 
-`public/brains/provenance.json` records all source URLs, SHA-256 hashes, display transforms, region definitions, mesh sizes, and output hash. `scripts/export-brain-surface.py /path/to/source/files` regenerates the asset with Python, NumPy, NiBabel, SciPy, and scikit-image. Place the named source files and `NILEARN-LICENSE` in that directory. The cortical surface has 10,242 vertices / 20,480 triangles; hippocampus has 3,646 vertices / 7,288 triangles.
+## Verification
 
-The actual brain results remain in the linked publication walkthroughs. No statistical maps, lesion masks, or participant data were invented for this anatomy page.
-
-## Checks and later work
-
-`npm test` checks closed geometry, valid labels, provenance hash, vmPFC containment within mPFC, inclusion of the lower medial wall, outward hippocampus normals, and orientation-label rotation, alongside the existing site checks. TypeScript and the static build are checked separately. Browser review covers the six regions, the hierarchy, see-through/surface controls, camera and keyboard rotation, and laptop/mobile layouts.
-
-Later possibilities: add piriform cortex from a suitable atlas; allow direct region picking and shareable view links; decide whether this page complements or becomes an entry point to the research page. For the adolescent peer-influence walkthrough, use the study's verified statistical map or ROI on the appropriate surface before replacing its existing figure.
+`npm test` covers closed geometry, matching atlas labels and provenance hash, selected-only color weights, full gray region context, the broader ACC and narrower anterior insula, hippocampal position/winding, and rotating orientation labels, alongside the website's other checks. Run the static build and TypeScript check after implementation changes. Browser review covers region selection, see-through/surface toggle, zoom/reset/keyboard, desktop and narrow layouts, and console errors.

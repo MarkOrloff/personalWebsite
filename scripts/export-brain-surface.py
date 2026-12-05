@@ -36,14 +36,15 @@ def centered(vertices):
 # Include the lower medial wall, rather than labeling only the orbital surface vmPFC.
 x, y, z = pial.T
 vmpfc = np.isin(labels, [31, 32, 64, 71]) | ((labels == 6) & (z < 10))
-mpfc = vmpfc | (labels == 6) | ((labels == 16) & (x > -18) & (y > 15))
 ec_index = [name.decode() for name in dk_names].index('entorhinal')
 assert ec_index == 6
 masks = {
-    'mpfc': np.flatnonzero(mpfc).tolist(),
     'vmpfc': np.flatnonzero(vmpfc).tolist(),
-    'dacc': np.flatnonzero(labels == 7).tolist(),
-    'insula': np.flatnonzero(np.isin(labels, [17, 18, 48, 49, 50])).tolist(),
+    # Broad ACC entry: include the neighboring anterior parcel as well as aMCC.
+    'acc': np.flatnonzero(np.isin(labels, [6, 7])).tolist(),
+    # Short insular gyri and the anterior circular sulcus. Exclude posterior gyri
+    # and the full superior/inferior sulci, which span anterior and posterior insula.
+    'insula': np.flatnonzero(np.isin(labels, [18, 48])).tolist(),
     'ec': np.flatnonzero(dk == ec_index).tolist(),
 }
 
@@ -90,10 +91,9 @@ provenance = {
     'pial_center_ras': pial_center.tolist(), 'pial_scale': float(pial_scale),
     'same_template_check': 'Nilearn pial coordinates and topology exactly match the FreeSurfer fsaverage5 reference pial.',
     'regions': {
-        'mpfc': 'Approximate medial prefrontal neighborhood: vmPFC mask + anterior cingulate (6) + medial anterior portion of superior frontal (16; surface RAS x > -18 mm and y > 15 mm).',
         'vmpfc': 'Approximate lower medial prefrontal neighborhood: Destrieux rectus (31), subcallosal (32), medial orbital/olfactory sulcus (64), suborbital sulcus (71), and lower anterior cingulate (6; surface RAS z < 10 mm). Includes medial OFC; not an exclusively orbital label.',
-        'dacc': 'Destrieux anterior midcingulate (7), anatomical landmark rather than the study lesion mask.',
-        'insula': 'Destrieux insular gyri and circular sulcus (17, 18, 48, 49, 50).',
+        'acc': 'Broad anterior cingulate entry: Destrieux anterior cingulate (6, G_and_S_cingul-Ant) plus anterior midcingulate (7, G_and_S_cingul-Mid-Ant). Includes perigenual territory; not labeled exclusively dACC or presented as the study lesion mask.',
+        'insula': 'Anterior insula guide: Destrieux short insular gyri (18, G_insular_short) and anterior circular sulcus (48, S_circular_insula_ant). Excludes long insular gyri and the full superior/inferior circular sulci.',
         'ec': 'Dedicated Desikan-Killiany entorhinal parcel (index 6), 48 fsaverage5 vertices; not the whole parahippocampal parcel.',
         'hc': 'Matching fsaverage5 aseg label 17, Left-Hippocampus. Gaussian sigma 0.65 voxel, marching cubes at 0.5; display smoothing only.',
     },
