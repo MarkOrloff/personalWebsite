@@ -2968,7 +2968,7 @@ in the Learning and Decision Making Lab.
 ### ui.about.research
 
 <!-- copy: ui.about.research -->
-i study how the brain figures out what our options are worth, especially options we’ve never tried. lately, that’s meant asking whether the brain’s navigation system, the one that helps us find our way around, also organizes our options in ‘cognitive maps.’ i use fMRI, recordings from electrodes inside the brain, and computational models to study questions like this.
+i study how the brain figures out what our options are worth, especially options we’ve never tried. lately, that’s meant asking whether the brain’s navigation system, the one that helps us find our way around, also organizes our options in ‘cognitive maps.’ i use fMRI, MEG, recordings from electrodes inside the brain, and computational models to study questions like this.
 <!-- /copy -->
 
 ### ui.about.path
