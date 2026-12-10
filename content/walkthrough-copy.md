@@ -1444,7 +1444,7 @@ my PhD work looked at how other people’s choices change what an option is wort
 ### research · methods
 
 <!-- copy: research.methods -->
-i combine decision tasks, computational models (equations that describe how someone might be making a choice), and measurements of brain activity: mostly fMRI, recordings from electrodes inside the brain, and studies of people with brain damage. the models make our ideas precise enough to test, and the behavior and brain data tell us which ideas fit best.
+i combine decision tasks, computational models (equations that describe how someone might be making a choice), and measurements of brain activity: mostly fMRI, MEG, recordings from electrodes inside the brain, and studies of people with brain damage. the models make our ideas precise enough to test, and the behavior and brain data tell us which ideas fit best.
 <!-- /copy -->
 
 ### home · preview · caption · objective
