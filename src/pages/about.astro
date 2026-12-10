@@ -5,7 +5,7 @@ import { SITE } from '../data/site';
 ---
 <BaseLayout title={copy("ui.navigation.about")}>
   <header class="page-intro"><h1>{copy("ui.about.title")}</h1></header>
-  <div class="about-layout"><img class="portrait" src="/headshot.jpg" width="576" height="576" alt={copy("ui.footer.mark-orloff")} /><div class="prose preserve-case"><p>{copy("ui.about.intro")} <a href="https://www.psych.ucla.edu/faculty-page/erie/">{copy("ui.about.erie-boorman")}</a> {copy("ui.about.intro-lab")}</p><p>{copy("ui.about.research")}</p><p>{copy("ui.about.path")}</p><p>{copy("ui.about.site")}</p><p>{copy("ui.about.reach-out")}<br /><a href={`mailto:${SITE.author.email}`}>{copy("contact.email")}</a></p><a class="arrow-link" href="/cv">{copy("ui.about.my-cv")} <span aria-hidden="true">→</span></a></div></div>
+  <div class="about-layout"><img class="portrait" src="/headshot.jpg" width="800" height="800" alt={copy("ui.footer.mark-orloff")} /><div class="prose preserve-case"><p>{copy("ui.about.intro")} <a href="https://www.psych.ucla.edu/faculty-page/erie/">{copy("ui.about.erie-boorman")}</a> {copy("ui.about.intro-lab")}</p><p>{copy("ui.about.research")}</p><p>{copy("ui.about.path")}</p><p>{copy("ui.about.site")}</p><p>{copy("ui.about.reach-out")}<br /><a href={`mailto:${SITE.author.email}`}>{copy("contact.email")}</a></p><a class="arrow-link" href="/cv">{copy("ui.about.my-cv")} <span aria-hidden="true">→</span></a></div></div>
 </BaseLayout>
 <style>
   .about-layout { display: grid; grid-template-columns: minmax(0,.65fr) minmax(0,1fr); gap: clamp(32px,6vw,80px); align-items: start; }
